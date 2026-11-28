@@ -37,6 +37,23 @@ npm run build      # type-check + production build
 
 Regenerate the sample data: `python3 scripts/make-sample-data.py`
 
+### Run against a local API
+
+`npm run dev` calls the deployed AWS API (the URL in `.env.local`). To use a local copy
+instead, start Uvicorn in `part-analyzer-api/` first, then run `dev:local`:
+
+```sh
+cd part-analyzer-api && uvicorn app.main:app --reload   # http://127.0.0.1:8000
+cd console && npm run dev:local                         # reads .env.local-api.local
+```
+
+`.env.local-api.local` holds `VITE_PART_ANALYZER_URL=http://localhost:8000`. Use `localhost`, not `127.0.0.1`:
+the API allows the origin `http://localhost:5173`, and some Chrome extensions rewrite the Origin header
+on requests to `127.0.0.1`, which makes CORS fail. Both env files are gitignored.
+
+Or start both in one terminal with `npm run dev:all` (needs `part-analyzer-api/.venv`, see its
+README). Output is prefixed `[api]` / `[web]`; Ctrl+C stops both, and if one crashes the other stops too.
+
 ## Layout
 
 ```

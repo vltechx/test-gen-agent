@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:local": "vite --mode local-api",
+    "api": "cd ../part-analyzer-api && .venv/bin/uvicorn app.main:app --reload",
+    "dev:all": "concurrently --kill-others --names api,web --prefix-colors blue,green \"npm:api\" \"npm:dev:local\"",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
@@ -20,6 +23,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^10.0.7",
     "typescript": "^5.8.0",
     "vite": "^7.0.0"
   }
