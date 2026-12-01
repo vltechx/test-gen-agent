@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { AGENTS, AGENT_IDS } from '../api/agents';
 import { formatDate, formatDuration, formatTrigger, passedCount } from '../api/format';
