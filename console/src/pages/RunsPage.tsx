@@ -47,11 +47,13 @@ export function RunsPage() {
     );
   }, [runs, agent, outcome, q]);
 
-  const sorted = [...filtered].sort((a, b) =>
-  sort === 'newest'
-    ? b.startedAt.localeCompare(a.startedAt)
-    : a.startedAt.localeCompare(b.startedAt)
-  );
+  const sorted = useMemo(() => {
+    return [...filtered].sort((a, b) =>
+      sort === 'newest'
+        ? b.startedAt.localeCompare(a.startedAt)
+        : a.startedAt.localeCompare(b.startedAt)
+    );
+  }, [filtered, sort]);
 
   function toggleSort() {
   setParams((prev) => {

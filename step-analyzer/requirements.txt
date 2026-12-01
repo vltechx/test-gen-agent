@@ -1,0 +1,2 @@
+build123d==0.13.0             # Python CAD library: build solids, read/write STEP, inspect faces
+cadquery-ocp-novtk==8.0.1.1.0  # OCP = Python bindings for the Open CASCADE kernel that build123d runs on
